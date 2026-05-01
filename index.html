@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LTA 프로젝트 목업</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&family=Playfair+Display:wght@700&display=swap');
+        body { font-family: 'Noto Sans KR', sans-serif; }
+        .logo-font { font-family: 'Playfair Display', serif; }
+        .card-hover:hover { transform: translateY(-5px); transition: all 0.3s ease; }
+        
+        /* 드롭다운 애니메이션 */
+        .dropdown-menu {
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        .dropdown-menu.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-[#f4f7fa] text-gray-800">
+
+    <!-- 상단 바 (학교/연구소 정보) -->
+    <div class="bg-[#1e3a8a] text-white py-2 px-4 text-sm">
+        <div class="max-w-7xl mx-auto flex justify-between items-center text-[11px] md:text-xs">
+            <span>서울대학교 아시아연구소 (SNUAC)</span>
+            <span class="hidden md:block">Co-evolution of Industrial and Labor Transitions in Asia</span>
+        </div>
+    </div>
+
+    <!-- 내비게이션 -->
+    <nav class="bg-white border-b sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 py-6 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex flex-col items-center md:items-start cursor-pointer" onclick="window.location.reload()">
+                <span class="logo-font text-3xl font-bold text-[#1e3a8a]">ILTA</span>
+                <span class="text-[10px] md:text-xs text-gray-500 tracking-widest uppercase font-bold">Industry-Labor Transitions in Asia</span>
+            </div>
+            
+            <!-- 메뉴 영역 -->
+            <div class="flex space-x-2 md:space-x-8 text-sm font-bold uppercase tracking-tight relative">
+                
+                <!-- About 드롭다운 -->
+                <div class="relative dropdown-container">
+                    <button class="flex items-center space-x-1 hover:text-[#2563eb] py-2 outline-none" onclick="toggleDropdown(this)">
+                        <span>About</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 mt-2 w-48 bg-white border border-gray-100 shadow-xl rounded-lg overflow-hidden z-50 font-normal normal-case">
+                        <a href="#" class="block px-4 py-3 text-xs text-gray-700 hover:bg-blue-50 hover:text-[#1e3a8a]">Overview (개요)</a>
+                        <a href="#people" class="block px-4 py-3 text-xs text-gray-700 hover:bg-blue-50 hover:text-[#1e3a8a]">People (구성원)</a>
+                        <a href="#" class="block px-4 py-3 text-xs text-gray-700 hover:bg-blue-50 hover:text-[#1e3a8a]">Partners & Funding</a>
+                    </div>
+                </div>
+
+                <!-- Network 드롭다운 -->
+                <div class="relative dropdown-container">
+                    <button class="flex items-center space-x-1 hover:text-[#2563eb] py-2 outline-none" onclick="toggleDropdown(this)">
+                        <span>Network</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 mt-2 w-48 bg-white border border-gray-100 shadow-xl rounded-lg overflow-hidden z-50 font-normal normal-case">
+                        <a href="#" class="block px-4 py-3 text-xs text-gray-700 hover:bg-blue-50 hover:text-[#1e3a8a]">Expert Network</a>
+                        <a href="#" class="block px-4 py-3 text-xs text-gray-700 hover:bg-blue-50 hover:text-[#1e3a8a]">Global Map</a>
+                    </div>
+                </div>
+
+                <!-- Research 드롭다운 -->
+                <div class="relative dropdown-container">
+                    <button class="flex items-center space-x-1 hover:text-[#2563eb] py-2 outline-none" onclick="toggleDropdown(this)">
+                        <span>Research</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 mt-2 w-48 bg-white border border-gray-100 shadow-xl rounded-lg overflow-hidden z-50 font-normal normal-case">
+                        <a href="#" class="block px-4 py-3 text-xs text-gray-700 hover:bg-blue-50 hover:text-[#1e3a8a]">Publications</a>
+                        <a href="#" class="block px-4 py-3 text-xs text-gray-700 hover:bg-blue-50 hover:text-[#1e3a8a]">Reports/Briefs</a>
+                        <a href="#" class="block px-4 py-3 text-xs text-gray-700 hover:bg-blue-50 hover:text-[#1e3a8a]">Projects</a>
+                    </div>
+                </div>
+
+                <a href="#" class="hover:text-[#2563eb] py-2">Database</a>
+                <a href="#contact" class="hover:text-[#2563eb] py-2">Contact</a>
+
+                <button class="text-gray-400 pl-4"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="max-w-7xl mx-auto px-4 py-12">
+        
+        <!-- 섹션 타이틀 -->
+        <div class="mb-10 flex justify-between items-end border-b-2 border-[#1e3a8a] pb-4">
+            <h2 class="text-2xl font-bold logo-font text-[#1e3a8a]">Research & Insights</h2>
+            <a href="#" class="text-sm text-[#2b6cb0] font-bold hover:underline">전체보기 +</a>
+        </div>
+
+        <!-- 그리드 리스트 (블로그 포맷) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-24">
+            
+            <div class="card-hover group cursor-pointer bg-white p-4 rounded-xl shadow-sm border border-transparent hover:border-blue-100 transition-all">
+                <div class="aspect-video bg-[#edf2f7] mb-4 rounded-lg overflow-hidden flex items-center justify-center text-gray-400 text-[10px]">
+                    [Image: Seminar Poster]
+                </div>
+                <span class="text-[10px] font-bold text-[#2b6cb0] uppercase mb-2 block tracking-wider">Events</span>
+                <h3 class="font-bold text-base mb-2 leading-snug group-hover:text-[#1e3a8a]">
+                    [논어] 2025년 12월 28일 세미나: 아시아 모빌리티의 미래
+                </h3>
+                <div class="text-[12px] text-gray-500 space-y-1">
+                    <p>장소 : 아시아연구소 (101호)</p>
+                    <p>일시 : 2025. 12. 28</p>
+                </div>
+            </div>
+
+            <div class="card-hover group cursor-pointer bg-white p-4 rounded-xl shadow-sm border border-transparent hover:border-blue-100 transition-all">
+                <div class="aspect-video bg-[#edf2f7] mb-4 rounded-lg overflow-hidden flex items-center justify-center text-gray-400 text-[10px]">
+                    [Image: Fieldwork]
+                </div>
+                <span class="text-[10px] font-bold text-green-700 uppercase mb-2 block tracking-wider">Fieldwork</span>
+                <h3 class="font-bold text-base mb-2 leading-snug group-hover:text-[#1e3a8a]">
+                    동남아시아 EV 전환 현지 조사 보고서 (인도네시아)
+                </h3>
+                <div class="text-[12px] text-gray-500 space-y-1">
+                    <p>지역 : 인도네시아 자카르타</p>
+                    <p>연구자 : LTA 연구팀</p>
+                </div>
+            </div>
+
+            <div class="card-hover group cursor-pointer bg-white p-4 rounded-xl shadow-sm border border-transparent hover:border-blue-100 transition-all">
+                <div class="aspect-video bg-[#1e3a8a] mb-4 rounded-lg overflow-hidden flex items-center justify-center">
+                   <div class="bg-white/10 p-4 border border-white/20 text-center rounded">
+                       <span class="text-[10px] text-white font-bold uppercase tracking-widest">Publication</span>
+                       <p class="text-[10px] text-blue-200 mt-1 italic">LTA Series 01</p>
+                   </div>
+                </div>
+                <h3 class="font-bold text-base mb-2 leading-snug group-hover:text-[#1e3a8a]">
+                    신규 저서 출간: "아시아 산업 전환의 정치경제"
+                </h3>
+                <div class="text-[12px] text-gray-500">
+                    <p>발행처 : SNU Press</p>
+                </div>
+            </div>
+
+            <div class="card-hover group cursor-pointer bg-white p-4 rounded-xl shadow-sm border border-transparent hover:border-blue-100 transition-all">
+                <div class="aspect-video bg-[#edf2f7] mb-4 rounded-lg overflow-hidden flex items-center justify-center text-gray-400 text-[10px]">
+                    [Image: News]
+                </div>
+                <span class="text-[10px] font-bold text-orange-700 uppercase mb-2 block tracking-wider">News</span>
+                <h3 class="font-bold text-base mb-2 leading-snug group-hover:text-[#1e3a8a]">
+                    LTA 프로젝트, 아시아 미래 노동 시장 정책 제안 발표
+                </h3>
+                <div class="text-[12px] text-gray-500">
+                    <p>출처 : 주요 언론 보도</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 인물 섹션 미리보기 (People) -->
+        <div id="people" class="py-16 border-t border-gray-200">
+            <div class="flex justify-between items-end mb-12">
+                <h2 class="text-3xl font-bold text-[#1e3a8a] logo-font">People</h2>
+                <a href="./people.html" class="text-sm text-[#2b6cb0] font-bold hover:underline">상세보기 →</a>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="text-center group cursor-pointer">
+                    <div class="w-48 h-48 bg-gray-200 rounded-full mx-auto mb-6 overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-500">
+                        <div class="w-full h-full flex items-center justify-center text-gray-400 text-[10px]">Profile Image</div>
+                    </div>
+                    <h3 class="text-xl font-bold">박배균 교수</h3>
+                    <p class="text-xs text-[#2b6cb0] font-bold uppercase mt-1">Principal Investigator</p>
+                </div>
+                <div class="text-center group cursor-pointer">
+                    <div class="w-48 h-48 bg-gray-200 rounded-full mx-auto mb-6 overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-500">
+                        <div class="w-full h-full flex items-center justify-center text-gray-400 text-[10px]">Profile Image</div>
+                    </div>
+                    <h3 class="text-xl font-bold">백일순 연구원</h3>
+                    <p class="text-xs text-gray-400 font-bold uppercase mt-1">Senior Researcher</p>
+                </div>
+                <div class="text-center group cursor-pointer">
+                    <div class="w-48 h-48 bg-gray-200 rounded-full mx-auto mb-6 overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-500">
+                        <div class="w-full h-full flex items-center justify-center text-gray-400 text-[10px]">Profile Image</div>
+                    </div>
+                    <h3 class="text-xl font-bold">심한별 연구원</h3>
+                    <p class="text-xs text-gray-400 font-bold uppercase mt-1">Senior Researcher</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="bg-[#1a202c] text-white py-16 px-4 border-t-4 border-[#1e3a8a]">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-12">
+            <div class="max-w-sm">
+                <h4 class="font-bold text-xl mb-4 logo-font">LTA Project</h4>
+                <p class="text-xs text-gray-400 leading-relaxed">
+                    Labor Transitions in Asia: Focusing on Future Mobility. <br>
+                    Supported by Seoul National University Asia Center.
+                </p>
+            </div>
+            <div class="text-xs text-gray-400 md:text-right space-y-2">
+                <p>서울특별시 관악구 관악로 1 서울대학교 아시아연구소(101동)</p>
+                <p>Email: lta_project@snu.ac.kr</p>
+                <p class="mt-8 opacity-40">© 2024 LTA Project Team. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleDropdown(button) {
+            const menu = button.nextElementSibling;
+            const isShowing = menu.classList.contains('show');
+            document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.remove('show'));
+            if (!isShowing) menu.classList.add('show');
+        }
+        window.addEventListener('click', function(e) {
+            if (!e.target.closest('.dropdown-container')) {
+                document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.remove('show'));
+            }
+        });
+    </script>
+</body>
+</html>
